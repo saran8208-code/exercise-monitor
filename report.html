@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise Report</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body style="font-family: Arial; padding: 20px;">
+
+<h1>Exercise Report</h1>
+
+<button onclick="window.location.href='index.html'">⬅ Back</button>
+
+<br><br>
+
+<label>Select Date:</label>
+<input type="date" id="reportDate">
+<button onclick="showReport()">View Report</button>
+
+<br><br>
+<canvas id="reportChart" width="300" height="200"></canvas>
+
+<script>
+function showReport() {
+  const selectedDate = document.getElementById("reportDate").value;
+
+  if (!selectedDate) {
+    alert("Please select a date!");
+    return;
+  }
+
+  const records = JSON.parse(localStorage.getItem("exerciseRecords") || "{}");
+  const dayData = records[selectedDate];
+
+  if (!dayData) {
+    alert("No data for this date!");
+    return;
+  }
+
+  const exercises = Object.keys(dayData);
+  const targetCounts = exercises.map(ex => dayData[ex].target);
+  const completedCounts = exercises.map(ex => dayData[ex].completed);
+
+  const ctx = document.getElementById("reportChart").getContext("2d");
+
+  if (window.myChart) window.myChart.destroy();
+
+  window.myChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: exercises,
+      datasets: [
+        {
+          label: "Target",
+          backgroundColor: "green",
+          data: targetCounts
+        },
+        {
+          label: "Completed",
+          backgroundColor: "blue",
+          data: completedCounts
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+</script>
+
+</body>
+</html>

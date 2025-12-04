@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise Monitor App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#007bff">
+
+  <!-- TensorFlow.js + MoveNet -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+</head>
+
+<body>
+
+<h1>Exercise Monitor App</h1>
+
+<!-- Calendar Page -->
+<div id="calendarPage">
+  <h2>Select a Date</h2>
+  <input type="date" id="selectDate">
+  <br><br>
+  <button id="btnContinue">Continue</button>
+  <br><br>
+  <button id="btnReports">📊 View Reports</button>
+</div>
+
+<!-- Exercise Page -->
+<div id="exercisePage" style="display:none;">
+  <h2>Select Exercise</h2>
+  <button id="btnChair">Chair Squat</button><br><br>
+  <button id="btnKneeHug">Standing Knee Hug</button><br><br>
+  <button id="btnLongJump">Long Jump</button><br><br>
+  <button id="btnPlank">Plank</button><br><br>
+  <button id="btnBack1">⬅ Back</button>
+</div>
+
+<!-- Target Page -->
+<div id="targetPage" style="display:none;">
+  <h2 id="exerciseTitle">Enter Target</h2>
+  <input type="number" id="targetInput" placeholder="Enter target count or time">
+  <br><br>
+  <button id="btnStart">Start</button>
+  <br><br>
+  <button id="btnBack2">⬅ Back</button>
+</div>
+
+<!-- Camera Page -->
+<div id="cameraPage" style="display:none;">
+  <h2 id="counterText">Count: 0</h2>
+  <video id="video" autoplay playsinline></video>
+  <canvas id="output"></canvas>
+  <br><br>
+  <button id="btnStop">Stop</button>
+</div>
+
+<script type="module" src="script.js"></script>
+
+<script>
+  // Reports button
+  document.getElementById("btnReports").addEventListener("click", () => {
+    window.location.href = "report.html";
+  });
+
+  // Back buttons
+  document.getElementById("btnBack1").addEventListener("click", () => {
+    exercisePage.style.display = "none";
+    calendarPage.style.display = "block";
+  });
+  document.getElementById("btnBack2").addEventListener("click", () => {
+    targetPage.style.display = "none";
+    exercisePage.style.display = "block";
+  });
+
+  // Service Worker
+  if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(() => console.log('Service Worker Registered'))
+    .catch(err => console.error('Service Worker registration failed:', err));
+}
+</script>
+
+</body>
+</html>
